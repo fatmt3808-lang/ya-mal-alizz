@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مبادرة يا مال العز</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f2;color:#173b2b;font-family:Tahoma,Arial,sans-serif}
+header{background:#075b38;color:white;text-align:center;padding:28px 15px}
+header h1{font-size:32px;margin:5px}
+header p{margin:8px}
+main{max-width:650px;margin:22px auto;padding:16px}
+.panel{background:white;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px #00000010}
+label{display:block;font-weight:bold;margin:14px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #ccd8cf;border-radius:10px;font-size:16px}
+button{border:0;border-radius:11px;padding:13px 18px;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
+.primary{background:#087343;color:white}
+.secondary{background:#e8f1eb;color:#075b38}
+#preview{width:100%;border-radius:12px;background:#075b38}
+.note{text-align:center;color:#68776d;font-size:13px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:35px">🇸🇦</div>
+<h1>يا مال العز</h1>
+<p>مبادرة وطنية | الابتدائية الثانية بالهدار</p>
+<p>بقيادة مديرة المدرسة: أ. فاطمة الرويلي</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>اصنعي بطاقتك الوطنية</h2>
+<label>اسم المنسوبة</label>
+<input id="person" placeholder="اكتبي الاسم هنا">
+<label>المسمى الوظيفي</label>
+<input id="job" placeholder="مثال: معلمة">
+<label>اختاري نمط التصميم</label>
+<select id="style">
+<option value="green">الأخضر السعودي</option>
+<option value="gold">الأخضر والذهبي</option>
+<option value="light">الأخضر والأبيض</option>
+</select>
+<label>عبارتك الوطنية</label>
+<input id="phrase" placeholder="اكتبي عبارة وطنية جميلة" value="دام عزك يا وطن">
+<button class="primary" onclick="makeCard()">عرض التصميم</button>
+</section>
+
+<section class="panel">
+<h3 style="text-align:center">معاينة البطاقة</h3>
+<canvas id="preview" width="900" height="650"></canvas>
+<div style="text-align:center;margin-top:12px">
+<button class="primary" onclick="saveCard()">حفظ البطاقة صورة</button>
+<button class="secondary" onclick="shareCard()">مشاركة البطاقة</button>
+</div>
+<p class="note">الابتدائية الثانية بالهدار<br>إدارة تعليم الرياض</p>
+</section>
+<p class="note">مبادرة يا مال العز 🇸🇦<br>دام الوطن شامخًا بالعز والفخر</p>
+</main>
+
+<script>
+const canvas=document.getElementById('preview');
+const ctx=canvas.getContext('2d');
+
+function makeCard(){
+const name=document.getElementById('person').value.trim();
+const job=document.getElementById('job').value.trim();
+const phrase=document.getElementById('phrase').value.trim();
+const style=document.getElementById('style').value;
+
+let bg='#075b38';
+if(style==='gold') bg='#174d37';
+if(style==='light') bg='#eaf4ed';
+
+ctx.fillStyle=bg;
+ctx.fillRect(0,0,900,650);
+
+ctx.strokeStyle=style==='gold'?'#d9b65b':'#ffffff';
+ctx.lineWidth=9;
+ctx.strokeRect(22,22,856,606);
+
+ctx.textAlign='center';
+ctx.fillStyle=style==='light'?'#075b38':'#ffffff';
+
+ctx.font='bold 48px Tahoma';
+ctx.fillText('🇸🇦 يا مال العز',450,105);
+
+ctx.font='bold 34px Tahoma';
+ctx.fillText('المملكة العربية السعودية',450,170);
+
+ctx.font='bold 54px Tahoma';
+ctx.fillText('لا إله إلا الله محمد رسول الله',450,290);
+
+ctx.font='bold 42px Tahoma';
+ctx.fillText('ــــــــــــــــ ⚔ ــــــــــــــــ',450,365);
+
+ctx.font='bold 37px Tahoma';
+ctx.fillText(phrase||'دام عزك يا وطن',450,445);
+
+ctx.font='bold 29px Tahoma';
+ctx.fillText(name||'اسم المنسوبة',450,515);
+
+ctx.font='25px Tahoma';
+ctx.fillText(job||'المسمى الوظيفي',450,555);
+
+ctx.font='22px Tahoma';
+ctx.fillText('الابتدائية الثانية بالهدار',450,600);
+}
+
+function saveCard(){
+makeCard();
+const link=document.createElement('a');
+link.download='بطاقة-يا-مال-العز.png';
+link.href=canvas.toDataURL('image/png');
+link.click();
+}
+
+async function shareCard(){
+makeCard();
+canvas.toBlob(async blob=>{
+const file=new File([blob],'بطاقة-يا-مال-العز.png',{type:'image/png'});
+if(navigator.canShare && navigator.canShare({files:[file]})){
+await navigator.share({files:[file],title:'مبادرة يا مال العز'});
+}else{
+saveCard();
+alert('تم تجهيز البطاقة للحفظ، ويمكنك مشاركتها من الصور.');
+}
+});
+}
+makeCard();
+</script>
+</body>
+</html>
